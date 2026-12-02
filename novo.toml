@@ -1,6 +1,6 @@
 [package]
 name        = "multipart-nv"
-version     = "0.1.0"
+version     = "0.1.1"
 description = "A writer of multipart/form-data request bodies, RFC 7578: text fields and file parts, a boundary chosen so that it cannot occur in the content, and the pieces of a body as separate byte strings so a large file is written to a connection in chunks between a part's head and its tail.  A strict reader of a complete body is included for tests."
 license     = "Apache-2.0"
 
@@ -18,7 +18,7 @@ category    = "web"
 tags        = ["multipart", "form-data", "rfc-7578", "rfc-2046", "http", "upload", "boundary"]
 repository  = "https://github.com/novolang/multipart-nv"
 maintainers = ["novo-lang"]
-novo        = ">= 0.26.1"
+novo        = ">= 0.26.10"
 
 # A library: no `main`, so `novo pkg build` type-checks and
 # effect-checks every module under `src/` and writes no binary.

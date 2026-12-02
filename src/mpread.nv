@@ -60,7 +60,7 @@ pub fn parse(raw: Bytes, b: mpboundary.MpBoundary) -> Result<[mpwrite.MpPart], m
             let e = delimiter_at(raw, between, start)
             if e < 0
                 return Err(mperr.MpNoClosing)
-            let headers = bytes.to_str(bytes.slice(raw, pos + 2, at_least(h, pos + 2)))
+            let headers = bytes.to_str(bytes.slice(raw, pos + 2, math.max(h, pos + 2)))
             let part = part_of(list.len(parts), headers, bytes.slice(raw, start, e))!
             list.push(parts, part)
             pos = e + bytes.len(between)
@@ -83,13 +83,6 @@ fn delimiter_at(raw: Bytes, between: Bytes, from: Int) -> Int
         else
             at = bytes.find(raw, between, at + 1) ?? -1
     at
-
-// The larger of two numbers.
-fn at_least(a: Int, b: Int) -> Int
-    if a < b
-        b
-    else
-        a
 
 // The parameter `key` of a header value, written `; key="…"`, or `None`.
 fn param(value: Str, key: Str) -> ?Str
